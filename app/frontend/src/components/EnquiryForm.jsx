@@ -14,12 +14,11 @@ const initialForm = {
   trainingExperience: '',
   lookingFor: '',
   healthNotes: '',
-  consultationDate: '',
-  consultationTime: '',
+  consultationDate: '', consultationTime: '',
   termsAccepted: false
 };
 
-const heardAboutOptions = ['Instagram', 'Referral', 'Protein Plate', 'Existing Client', 'Event/Workshop', 'Other'];
+const heardAboutOptions = ['Instagram', 'Referral', 'Existing Client', 'Event/Workshop', 'Other'];
 const goalOptions = ['Fat Loss', 'Muscle Gain', 'Strength', 'General Health', 'Posture/Mobility', 'Other'];
 const experienceOptions = ['Absolute Beginner', 'Some Experience', 'Intermediate', 'Advanced'];
 const lookingForOptions = ['Online Coaching', '1:1 Online sessions', 'In-person training', 'Not sure yet'];

@@ -44,7 +44,7 @@ const TextField = ({ label, name, type = 'text', value, onChange, required = fal
   </label>
 );
 
-const TimePicker = ({ time, onChange }) => {
+const TimePicker = ({ time, onChange, required = false }) => {
   const selectClass = 'h-12 min-w-0 flex-1 rounded-xl border border-stone-200 bg-white px-3 text-center text-sm font-semibold text-stone-900 outline-none focus:border-rose-400 focus:ring-4 focus:ring-rose-100';
 
   const updatePart = (part, nextValue) => {
@@ -53,21 +53,23 @@ const TimePicker = ({ time, onChange }) => {
 
   return (
     <label className="block min-w-0">
-      <span className="text-xs font-bold uppercase tracking-wider text-stone-500">Preferred Time</span>
+      <span className="text-xs font-bold uppercase tracking-wider text-stone-500">
+        Preferred Time {required && <span className="text-rose-500">*</span>}
+      </span>
       <div className="mt-2 grid min-w-0 grid-cols-[1fr_1fr_0.9fr] gap-2">
-        <select value={time.hour} onChange={(event) => updatePart('hour', event.target.value)} className={selectClass} aria-label="Preferred consultation hour">
+        <select value={time.hour} onChange={(event) => updatePart('hour', event.target.value)} required={required} className={selectClass} aria-label="Preferred consultation hour">
           <option value="">HH</option>
           {hourOptions.map((hour) => (
             <option key={hour} value={hour}>{hour}</option>
           ))}
         </select>
-        <select value={time.minute} onChange={(event) => updatePart('minute', event.target.value)} className={selectClass} aria-label="Preferred consultation minute">
+        <select value={time.minute} onChange={(event) => updatePart('minute', event.target.value)} required={required} className={selectClass} aria-label="Preferred consultation minute">
           <option value="">MM</option>
           {minuteOptions.map((minute) => (
             <option key={minute} value={minute}>{minute}</option>
           ))}
         </select>
-        <select value={time.period} onChange={(event) => updatePart('period', event.target.value)} className={selectClass} aria-label="Preferred consultation period">
+        <select value={time.period} onChange={(event) => updatePart('period', event.target.value)} required={required} className={selectClass} aria-label="Preferred consultation period">
           <option value="AM">AM</option>
           <option value="PM">PM</option>
         </select>
@@ -152,7 +154,7 @@ const EnquiryForm = ({ standalone = false, onClose, onSubmitted, resetOnBack = f
     event.preventDefault();
     setError('');
 
-    if (!form.fullName || !form.email || !form.age || !form.city || !form.whatsappNumber || form.primaryGoals.length === 0 || !form.healthNotes || !form.termsAccepted) {
+    if (!form.fullName || !form.email || !form.age || !form.city || !form.whatsappNumber || form.primaryGoals.length === 0 || !form.healthNotes || !form.consultationDate || !form.consultationTime || !form.termsAccepted) {
       setError('Please complete all required fields before submitting.');
       return;
     }
@@ -288,8 +290,8 @@ const EnquiryForm = ({ standalone = false, onClose, onSubmitted, resetOnBack = f
                 <h2 className="mb-4 text-lg font-bold text-stone-950">4. Schedule & Terms</h2>
                 <div className="grid gap-5">
                   <div className="grid gap-4">
-                    <TextField label="Preferred consultation date" name="consultationDate" type="date" value={form.consultationDate} onChange={updateField} />
-                    <TimePicker time={timeParts} onChange={updateTime} />
+                    <TextField label="Preferred consultation date" name="consultationDate" type="date" value={form.consultationDate} onChange={updateField} required />
+                    <TimePicker time={timeParts} onChange={updateTime} required />
                   </div>
                   <div className="rounded-2xl bg-gradient-to-br from-stone-950 to-stone-800 p-5 text-white">
                     <h2 className="text-lg font-bold">* Terms & Conditions</h2>

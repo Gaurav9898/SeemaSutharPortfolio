@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Check, X } from 'lucide-react';
 import { ENQUIRY_FORM_ENDPOINT, WHATSAPP_AFTER_ENQUIRY_URL } from '../config/enquiry';
-import logoImage from '../assets/brand/strongher-logo.png';
+import logoImage from '../assets/brand/strongher-logo.svg';
 
 const initialForm = {
   email: '',
